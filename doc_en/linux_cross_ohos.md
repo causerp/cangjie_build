@@ -322,7 +322,7 @@ cp -r $WORKSPACE/cangjie_stdx/target/linux_ohos_aarch64_cjnative .;
 cp $WORKSPACE/cangjie_stdx/LICENSE linux_ohos_aarch64_cjnative;
 cp $WORKSPACE/cangjie_stdx/Open_Source_Software_Notice.docx linux_ohos_aarch64_cjnative;
 chmod -R 750 linux_ohos_aarch64_cjnative;
-zip -qr cangjie-stdx-${SDK_NAME}-${CANGJIE_VERSION}.${STDX_VERSION}.zip linux_${ARCH}_cjnative;
+zip -qr cangjie-stdx-${SDK_NAME}-${CANGJIE_VERSION}.${STDX_VERSION}.zip linux_ohos_aarch64_cjnative;
 chmod 550 cangjie-stdx-${SDK_NAME}-${CANGJIE_VERSION}.${STDX_VERSION}.zip;
 ```
 
