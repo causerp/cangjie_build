@@ -75,9 +75,10 @@ kanban
 
   ```bash
   # 解压tar包
-  tar -zxvf cmake-3.x.x-macos-universal.tar.gz /path/to/cmake
-  # 使用前将cmake/bin加入环境变量或将配置加入~/.zshrc中
-  export PATH="/path/to/cmake/bin:$PATH"
+  mkdir -p "/path/to/cmake"
+  tar -zxf cmake-3.x.x-macos-universal.tar.gz --strip-components=1 -C "/path/to/cmake"
+  # 使用前将 CMake.app 中的 bin 目录加入 PATH，或将配置加入 ~/.zshrc
+  export PATH="/path/to/cmake/CMake.app/Contents/bin:$PATH"
   ```
 
 #### (2) 其他必要的构建工具

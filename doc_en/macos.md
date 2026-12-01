@@ -75,9 +75,10 @@ Download dmg or tar.gz package from [CMake Official Website](https://cmake.org/d
 
   ```bash
   # Extract tar package
-  tar -zxvf cmake-3.x.x-macos-universal.tar.gz /path/to/cmake
-  # Add cmake/bin to environment variables before use or add configuration to ~/.zshrc
-  export PATH="/path/to/cmake/bin:$PATH"
+  mkdir -p "/path/to/cmake"
+  tar -zxf cmake-3.x.x-macos-universal.tar.gz --strip-components=1 -C "/path/to/cmake"
+  # Add the bin directory inside CMake.app to PATH or configure it in ~/.zshrc
+  export PATH="/path/to/cmake/CMake.app/Contents/bin:$PATH"
   ```
 
 #### (2) Other Essential Build Tools
