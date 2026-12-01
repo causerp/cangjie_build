@@ -547,13 +547,30 @@ ls -lh $WORKSPACE/software
      source path/to/cangjie/envsetup.sh
      ```
 
-2. 创建并运行cj文件：
+2. 在用于加载 SDK 环境的同一个终端中创建并运行仓颉程序：
 
-   ```bash
-   echo "main() { println(\"Hello, Cangjie\") }" > hello.cj
-   cjc hello.cj -o hello.exe && ./hello.exe
-   # 应打印：
-   # Hello, Cangjie
-   ```
+   - Windows 命令提示符（CMD）：
+
+     ```bat
+     >hello.cj echo main^(^) { println^("Hello, Cangjie"^) }
+     cjc hello.cj -o hello.exe && .\hello.exe
+     ```
+
+   - Windows PowerShell：
+
+     ```powershell
+     Set-Content -Path hello.cj -Encoding Ascii -Value 'main() { println("Hello, Cangjie") }'
+     cjc hello.cj -o hello.exe
+     if ($LASTEXITCODE -eq 0) { .\hello.exe }
+     ```
+
+   - MSYS Shell 或 Bash：
+
+     ```bash
+     printf '%s\n' 'main() { println("Hello, Cangjie") }' > hello.cj
+     cjc hello.cj -o hello.exe && ./hello.exe
+     ```
+
+   三种方式均应打印 `Hello, Cangjie`。
 
 🎉 恭喜您成功构建了仓颉SDK并运行了Hello, Cangjie程序！

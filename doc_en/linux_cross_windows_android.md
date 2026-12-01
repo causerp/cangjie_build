@@ -547,14 +547,31 @@ Verify hello cangjie program (please execute the following commands on Windows):
      source path/to/cangjie/envsetup.sh
      ```
 
-2. Create and run cj file:
+2. Create and run the program in the same shell used to set up the SDK:
 
-   ```bash
-   echo "main() { println(\"Hello, Cangjie\") }" > hello.cj
-   cjc hello.cj -o hello.exe && ./hello.exe
-   # Should print:
-   # Hello, Cangjie
-   ```
+   - Windows Command Prompt (CMD):
+
+     ```bat
+     >hello.cj echo main^(^) { println^("Hello, Cangjie"^) }
+     cjc hello.cj -o hello.exe && .\hello.exe
+     ```
+
+   - Windows PowerShell:
+
+     ```powershell
+     Set-Content -Path hello.cj -Encoding Ascii -Value 'main() { println("Hello, Cangjie") }'
+     cjc hello.cj -o hello.exe
+     if ($LASTEXITCODE -eq 0) { .\hello.exe }
+     ```
+
+   - MSYS shell or Bash:
+
+     ```bash
+     printf '%s\n' 'main() { println("Hello, Cangjie") }' > hello.cj
+     cjc hello.cj -o hello.exe && ./hello.exe
+     ```
+
+   Each example should print `Hello, Cangjie`.
 
 🎉 Congratulations on successfully building the Cangjie SDK and running the Hello, Cangjie program!
 
