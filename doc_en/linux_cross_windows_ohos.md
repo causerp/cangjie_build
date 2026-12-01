@@ -364,7 +364,7 @@ cd ${WORKSPACE}/cangjie_tools/cjpm/build;
 python3 build.py clean;
 python3 build.py build -t release --target windows-x86_64;
 python3 build.py install;
-mkdir -p cangjie/tools/config;
+mkdir -p "${WORKSPACE}/cangjie_compiler/output-x86_64-w64-mingw32/tools/"{bin,config};
 cp $WORKSPACE/cangjie_tools/cjpm/dist/cjpm.exe ${WORKSPACE}/cangjie_compiler/output-x86_64-w64-mingw32/tools/bin;
 mv $WORKSPACE/cangjie_tools/cjpm/dist/*.toml   ${WORKSPACE}/cangjie_compiler/output-x86_64-w64-mingw32/tools/config;
 ```
